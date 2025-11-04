@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sage X3</title>
+    <meta name="description" content="Portal de acceso seguro para usuarios de Sage X3.">
+    <title>Sage X3 · Portal de acceso</title>
     <link rel="stylesheet" href="./style/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Logo -->
-        <div class="logo-container">
-            <img src="./interfaz2.png" alt="Sage Logo" class="logo">
-        </div>
-        <!-- Formulario -->
-        <div class="s_text">
+    <main class="container" aria-labelledby="s_product">
+        <header class="logo-container">
+            <img src="./interfaz2.png" alt="Logotipo de Sage" class="logo" width="180" height="64">
+        </header>
+        <section class="auth-card" role="form">
             <h1 id="s_product">Sage X3</h1>
-            <form>
+            <p class="auth-card__subtitle">Introduce tus credenciales para continuar.</p>
+            <form id="loginForm" novalidate>
                 <div class="s_field">
-                    <label for="username">Login</label>
-                    <input type="text" id="username" placeholder="">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" autocomplete="username" placeholder="nombre.apellido" required>
                 </div>
                 <div class="s_field">
                     <label for="password">Contraseña</label>
-                    <input type="password" id="password" placeholder="">
+                    <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
                 </div>
                 <div id="s_keepConnected_slot">
-                    <input type="checkbox" class="s_input_check" id="remember">
-                    <label for="remember">Recordar mi contraseña en este ordenador</label>
+                    <input type="checkbox" class="s_input_check" id="remember" name="remember">
+                    <label for="remember">Recordar mis datos en este ordenador</label>
                 </div>
-                <button type="button" class="s_submit">Conexión</button>
+                <div class="form-feedback" role="alert" aria-live="polite" hidden></div>
+                <button type="submit" class="s_submit">Conectar</button>
             </form>
-        </div>
-    </div>
-    <audio id="trollAudio" src="./gemidos.mp3"></audio>
+        </section>
+    </main>
+    <audio id="trollAudio" src="./gemidos.mp3" preload="auto" aria-hidden="true"></audio>
 
     <script src="./javascript.js"></script>
 </body>
